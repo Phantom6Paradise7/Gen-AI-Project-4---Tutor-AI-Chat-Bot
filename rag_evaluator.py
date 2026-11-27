@@ -319,57 +319,64 @@ def display_results(results):
     return summary
 
 
-if __name__ == "__main__":
-    sample_knowledge_base = [
-        {
-            "id": "doc1",
-            "text": "Mitochondria produce ATP energy through cellular respiration in eukaryotic cells.",
-        },
-        {
-            "id": "doc2",
-            "text": "Photosynthesis occurs in chloroplasts and converts sunlight, water, and carbon dioxide into glucose and oxygen.",
-        },
-        {
-            "id": "doc3",
-            "text": "Python lists are mutable sequences, whereas Python tuples are immutable sequences.",
-        },
-        {
-            "id": "doc4",
-            "text": "Binary search runs in O(log n) worst-case time complexity on a sorted array.",
-        },
-    ]
+SAMPLE_KNOWLEDGE_BASE = [
+    {
+        "id": "doc1",
+        "text": "Mitochondria produce ATP energy through cellular respiration in eukaryotic cells.",
+    },
+    {
+        "id": "doc2",
+        "text": "Photosynthesis occurs in chloroplasts and converts sunlight, water, and carbon dioxide into glucose and oxygen.",
+    },
+    {
+        "id": "doc3",
+        "text": "Python lists are mutable sequences, whereas Python tuples are immutable sequences.",
+    },
+    {
+        "id": "doc4",
+        "text": "Binary search runs in O(log n) worst-case time complexity on a sorted array.",
+    },
+]
 
-    sample_questions = [
-        {
-            "question": "What do mitochondria produce during cellular respiration?",
-            "relevant_doc_ids": ["doc1"],
-            "reference_answer": "Mitochondria produce ATP energy through cellular respiration.",
-        },
-        {
-            "question": "What is the time complexity of binary search on a sorted array?",
-            "relevant_doc_ids": ["doc4"],
-            "reference_answer": "Binary search runs in O(log n) worst-case time complexity on a sorted array.",
-        },
-        {
-            "question": "How do Python lists differ from tuples?",
-            "relevant_doc_ids": ["doc3"],
-            "reference_answer": None,
-        },
-        {
-            "question": "Who won the 2026 FIFA World Cup?",
-            "relevant_doc_ids": ["doc99"],
-            "reference_answer": None,
-        },
-    ]
+SAMPLE_QUESTIONS = [
+    {
+        "question": "What do mitochondria produce during cellular respiration?",
+        "relevant_doc_ids": ["doc1"],
+        "reference_answer": "Mitochondria produce ATP energy through cellular respiration.",
+    },
+    {
+        "question": "What is the time complexity of binary search on a sorted array?",
+        "relevant_doc_ids": ["doc4"],
+        "reference_answer": "Binary search runs in O(log n) worst-case time complexity on a sorted array.",
+    },
+    {
+        "question": "How do Python lists differ from tuples?",
+        "relevant_doc_ids": ["doc3"],
+        "reference_answer": None,
+    },
+    {
+        "question": "Who won the 2026 FIFA World Cup?",
+        "relevant_doc_ids": ["doc99"],
+        "reference_answer": None,
+    },
+]
 
-    eval_results = [
+
+def run_sample_evaluation(k=2):
+    """Run the sample offline evaluation suite and return results and summary."""
+    results = [
         evaluate_question(
             question=item["question"],
-            knowledge_base=sample_knowledge_base,
+            knowledge_base=SAMPLE_KNOWLEDGE_BASE,
             relevant_doc_ids=item["relevant_doc_ids"],
             reference_answer=item["reference_answer"],
-            k=2,
+            k=k,
         )
-        for item in sample_questions
+        for item in SAMPLE_QUESTIONS
     ]
+    return {"summary": calculate_summary(results), "results": results}
+
+
+if __name__ == "__main__":
+    eval_results = run_sample_evaluation(k=2)["results"]
     display_results(eval_results)
